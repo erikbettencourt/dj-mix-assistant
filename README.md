@@ -41,9 +41,9 @@ A file needs BPM and key for each track. In Apple Music exports the key is read 
 
 **Conventions**
 
-- Every pull request has to pass CI, which installs the packages and runs the build.
+- CI runs on every pull request. It installs the packages and runs the build.
 - The build doesn't check types. `npx tsc --noEmit -p tsconfig.app.json` and `npm run lint` both report errors that were there before, so don't add new ones.
-- Colors are the named scales in `tailwind.config.js`, on a dark theme only.
+- Grays are Tailwind's own, and the other colors are the named scales in `tailwind.config.js`. There's only a dark theme.
 - A workflow opens a pull request with package updates on the 3rd of each month. Major versions are done by hand.
 
 **Run it locally** with Node 20 or later. CI uses 24.

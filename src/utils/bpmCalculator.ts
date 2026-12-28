@@ -1,4 +1,4 @@
-import { Track, CompatibleTrack, CompatibilityType, CompatibilityDetails, CompatibilityGroup } from '../types';
+import { Track, CompatibleTrack, CompatibilityDetails, CamelotKeyInfo, CompatibilityGroup } from '../types';
 import { calculateKeyShift, convertToCalemot, getCamelotKeyInfo, determineCompatibility } from './camelotLogic';
 
 const MAX_BPM_ADJUSTMENT = 4; // Maximum BPM adjustment allowed (±4 BPM)
@@ -28,7 +28,6 @@ export const findCompatibleTracks = (
   return allTracks
     .filter(track => track.id !== referenceTrack.id)
     .flatMap(track => {
-      const originalBpm = track.bpm;
       const bpmDiff = Math.abs(referenceTrack.bpm - track.bpm);
       
       // Skip if BPM difference is too large

@@ -1,4 +1,4 @@
-# Every pull request (and every change to main) must install cleanly and build.
+# Every pull request (and every change to main) must install cleanly, pass its checks and build.
 name: CI
 
 on:
@@ -27,5 +27,11 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm run lint
+
+      - run: npm test
 
       - run: npm run build

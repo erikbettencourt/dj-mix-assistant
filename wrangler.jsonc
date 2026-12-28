@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers config: static files only, no Worker script. Cloudflare builds with
+  // `npm run build`, which writes ./dist, then runs `npx wrangler deploy`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dj-mix-assistant",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // An address like /track/12 is a page inside the app, so it gets the app instead of a 404
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

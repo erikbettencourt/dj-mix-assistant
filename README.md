@@ -4,6 +4,8 @@ A web tool that helps DJs build harmonically mixed sets. Load your library, pick
 
 [Try the live demo](https://polite-nougat-3e31a2.netlify.app)
 
+![A picked track with its matches grouped by how well they fit](docs/images/matches.png)
+
 ## What it does
 
 - **Loads your library** from an XML file, up to 10 MB, or from 50 built-in sample tracks. Apple Music exports are the main format. It also tries to read Rekordbox, Traktor, Serato and VirtualDJ files.
@@ -22,34 +24,45 @@ Matches come in four groups:
 
 A file needs BPM and key for each track. In Apple Music exports the key is read from the start of the Comments field, like `4A - Energy 8`.
 
+## Get started
+
+1. Open the [live demo](https://polite-nougat-3e31a2.netlify.app), or run it yourself (below).
+2. Upload your library as an XML file, or choose **Try with Sample Data**.
+3. Pick a track to see its matches, then pick a match to build your mix from there.
+
+## Your library stays with you
+
+Everything runs in the browser. There's no server, account or database, and your library file never leaves your computer. Reloading the page clears it.
+
 ## How it's built
 
-**Built on** React 18, TypeScript, Vite and Tailwind 3, with Framer Motion for animation, React Router for pages and Lucide icons. It started from a Bolt template. The controls are hand-made, not shadcn/ui. Everything runs in the browser, so there's no server or database, and a library file never leaves the computer.
+**Built on** React 18, TypeScript, Vite and Tailwind 3, with Framer Motion for animation, React Router for pages and Lucide icons. The controls are hand-made, not shadcn/ui.
 
 | Path | What it holds |
 | --- | --- |
-| `src/App.tsx` | The two pages, the loaded library and the trail |
+| `src/App.tsx` | The two pages and the loaded library |
 | `src/components/` | The upload box, the track list (`SongAnalysis.tsx`) and the matches (`CompatibilityResults.tsx`) |
+| `src/utils/trail.ts` | The trail of picked tracks. It's saved with each page in the browser's history, so Back and Forward work |
 | `src/utils/xmlParser.ts` | Reads each XML format |
 | `src/utils/camelotLogic.ts` | Keys, the Camelot wheel and key shifts |
 | `src/utils/bpmCalculator.ts` | Finds, scores and groups the matches |
 | `src/utils/sampleData.ts` | The 50 sample tracks |
+| `tests/` | Tests for the trail |
 
-`CamelotWheel`, `SearchTrack`, `TabNavigation` and `TrackList` in `src/components/` aren't shown anywhere in the app.
-
-**How it deploys.** The live demo is a manual upload to Netlify from May 2025. Nothing deploys on a merge, so the demo can be behind `main`.
+**How it deploys.** It's moving to Cloudflare, and `wrangler.jsonc` has the settings: static files only, on a plain `workers.dev` address. Once it's connected, every merge to `main` deploys. Until then the live demo is an older copy, uploaded to Netlify by hand in May 2025.
 
 **Conventions**
 
-- CI runs on every pull request. It installs the packages and runs the build.
-- The build doesn't check types. `npx tsc --noEmit -p tsconfig.app.json` and `npm run lint` both report errors that were there before, so don't add new ones.
 - Grays are Tailwind's own, and the other colors are the named scales in `tailwind.config.js`. There's only a dark theme.
+- CI runs on every pull request: types, lint, tests and the build.
 - A workflow opens a pull request with package updates on the 3rd of each month. Major versions are done by hand.
+- [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for pull requests, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
-**Run it locally** with Node 20 or later. CI uses 24.
+**Run it locally** with Node 22.18 or later. CI uses 24.
 
 ```sh
 npm install
 npm run dev
+npm test
 npm run build
 ```

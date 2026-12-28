@@ -9,10 +9,6 @@ interface SongAnalysisProps {
   onTrackSelect: (track: Track) => void;
 }
 
-interface TrackWithCompatibleCount extends Track {
-  compatibleCount: number;
-}
-
 type SortField = 'title' | 'artist' | 'bpm' | 'key' | 'compatibleCount';
 type SortDirection = 'asc' | 'desc';
 

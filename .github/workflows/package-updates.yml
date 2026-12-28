@@ -1,5 +1,5 @@
-# Once a month, update packages within the versions package.json allows, run the audit and
-# the build, and open a pull request if anything changed. Major versions are left for a person.
+# Once a month, update packages within the versions package.json allows, run the audit, the
+# checks and the build, and open a pull request if anything changed. Major versions are left for a person.
 #
 # Two jobs, on purpose. The job that downloads and runs new package code can only read the
 # repository. The job that can write runs no package code: it only commits the lockfile the
@@ -48,7 +48,7 @@ jobs:
 
       # A pull request opened by this workflow doesn't start CI on its own, so check here.
       - if: steps.changed.outputs.any == 'true'
-        run: npm audit --omit=dev --audit-level=high && npm run build
+        run: npm audit --omit=dev --audit-level=high && npm run typecheck && npm run lint && npm test && npm run build
 
       - if: steps.changed.outputs.any == 'true'
         uses: actions/upload-artifact@v7
@@ -98,5 +98,5 @@ jobs:
           git push --force origin package-updates
           if [ "$(gh pr list --head package-updates --state open --json number --jq length)" = "0" ]; then
             gh pr create --base main --head package-updates --title "Update packages" \
-              --body "Monthly package updates within the allowed versions. The build and audit passed in the workflow run. Check the lockfile diff, then merge."
+              --body "Monthly package updates within the allowed versions. The audit, types, lint, tests and build passed in the workflow run. Check the lockfile diff, then merge."
           fi

@@ -65,7 +65,7 @@ const parsePlistXml = (xmlDoc: Document): Track[] => {
       if (!keyName) continue;
       
       // Get the next sibling element which contains the value
-      let valueElement = key.nextElementSibling;
+      const valueElement = key.nextElementSibling;
       if (!valueElement) continue;
       
       // Extract the value based on the element type
@@ -115,7 +115,6 @@ const parsePlistXml = (xmlDoc: Document): Track[] => {
 
 // Generic parser that tries to handle different XML formats
 const parseGenericXml = (xmlDoc: Document): Track[] => {
-  const tracks: Track[] = [];
   let trackElements: Element[] = [];
   
   // Try different XML formats

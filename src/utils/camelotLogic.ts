@@ -152,13 +152,6 @@ export const calculateKeyShift = (key: string, semitoneShift: number): string =>
   return key;
 };
 
-// Helper function to normalize Camelot number
-const normalizeCamelotNumber = (num: number): number => {
-  if (num <= 0) return num + 12;
-  if (num > 12) return num - 12;
-  return num;
-};
-
 // Determine compatibility between two Camelot keys
 export const determineCompatibility = (
   referenceKey: string,

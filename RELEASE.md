@@ -2,15 +2,14 @@
 
 ## Features
 
-- **BPM-Aware Key Shifting**: Automatically calculates key changes based on BPM adjustments to maintain musical harmony
-- **Camelot Wheel Integration**: Visual representation of musical key relationships
+- **BPM-Aware Key Shifting**: Matches each track to the BPM of the one you picked and looks for key shifts that keep the mix in harmony
+- **Camelot Wheel Integration**: Matches follow the key relationships on the Camelot wheel
 - **Smart Track Compatibility**: Finds compatible tracks based on musical key and BPM
 - **Multiple Compatibility Types**:
-  - Exact Match
-  - Perfect Fifth/Fourth
-  - Relative Major/Minor
-  - Energy Boost/Drop
-  - Compatible Keys
+  - Native
+  - Diagonal
+  - Energy
+  - Transposed
 - **XML File Support**: Import track data from various DJ software
   - iTunes/Music XML
   - Rekordbox XML
@@ -18,7 +17,6 @@
   - Serato
   - VirtualDJ
 - **Sample Data**: Includes 50 sample tracks for testing
-- **Browser History Support**: Navigate between tracks using browser back/forward buttons
 - **Responsive Design**: Works on desktop and mobile devices
 
 ## Technical Details
@@ -37,11 +35,11 @@ Try it out: https://polite-nougat-3e31a2.netlify.app
 
 1. Upload your DJ library XML file or use the sample data
 2. Select a reference track to find compatible matches
-3. Adjust BPM to see how key changes maintain harmonic compatibility
+3. See how far each match's BPM and key have to move
 4. Navigate through compatible tracks to build your mix
 
 ## Known Limitations
 
 - Maximum file size: 10MB
 - Supports XML format only
-- BPM adjustments limited to ±8% to maintain audio quality
+- Matches are limited to tracks within 4 BPM

@@ -1,7 +1,6 @@
 {
   // Cloudflare Workers config: static files only, no Worker script. Cloudflare builds with
   // `npm run build`, which writes ./dist, then runs `npx wrangler deploy`.
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dj-mix-assistant",
   "compatibility_date": "2026-11-01",
   "assets": {

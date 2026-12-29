@@ -2,12 +2,11 @@ import React, { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Upload, FileText, AlertTriangle, X, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { sampleTracks } from '../utils/sampleData';
 
 interface FileUploadProps {
   onFileUploaded: (file: File) => void;
   onFileRemove: () => void;
-  onUseSampleData: (tracks: typeof sampleTracks) => void;
+  onUseSampleData: () => void;
   isLoading: boolean;
   currentFileName?: string;
 }
@@ -54,10 +53,6 @@ const FileUpload: React.FC<FileUploadProps> = ({
     maxFiles: 1,
     disabled: isLoading,
   });
-
-  const handleUseSampleData = () => {
-    onUseSampleData(sampleTracks);
-  };
 
   if (currentFileName) {
     return (
@@ -149,7 +144,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         <span className="text-gray-400">or</span>
         
         <button
-          onClick={handleUseSampleData}
+          onClick={onUseSampleData}
           className="mt-4 w-full px-6 py-3 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-md transition-colors duration-300 flex items-center justify-center space-x-2"
         >
           <Play size={18} />

@@ -133,7 +133,6 @@ const createCompatibleTrack = (
   targetBpm: number
 ): CompatibleTrack => ({
   ...track,
-  originalKey: track.key,
   originalBpm: track.bpm,
   adjustedBpm: targetBpm,
   shiftedKey: calculateKeyShift(track.key, compatibility.semitoneShift),
@@ -163,25 +162,21 @@ export const groupCompatibleTracks = (
   const groups: CompatibilityGroup[] = [
     {
       title: "Native Compatible Tracks",
-      icon: "target",
       description: "Perfect matches using standard Camelot wheel rules. These tracks will mix together harmonically with minimal risk of clashing notes. Includes exact key matches, adjacent keys (e.g., 8A → 7A or 9A), and relative major/minor pairs.",
       tracks: tracks.filter(t => t.compatibility.type === 'native')
     },
     {
       title: "Diagonal Blends",
-      icon: "shuffle",
       description: "Creative transitions using diagonal movement on the Camelot wheel. These tracks move +1 position and switch between major/minor modes. While slightly outside traditional rules, they can work well when the melodies align.",
       tracks: tracks.filter(t => t.compatibility.type === 'diagonal')
     },
     {
       title: "Energy Transitions",
-      icon: "zap",
       description: "Dramatic energy shifts using ±7 step movements on the Camelot wheel. These matches reflect potential harmonic compatibility unlocked by pitch-shifting the selected track by ±1 semitone.",
       tracks: tracks.filter(t => t.compatibility.type === 'energy')
     },
     {
       title: "Transposed Options",
-      icon: "sliders",
       description: "Tracks that become compatible if they are transposed by ±2–3 semitones. These matches reflect potential harmonic compatibility unlocked by pitch-shifting other songs in your library.",
       tracks: tracks.filter(t => t.compatibility.type === 'transposed')
     }

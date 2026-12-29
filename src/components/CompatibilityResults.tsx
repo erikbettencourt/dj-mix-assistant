@@ -51,7 +51,7 @@ const CompatibilityResults: React.FC<CompatibilityResultsProps> = ({ groups = []
     >
       {/* Tabs */}
       <div className="sticky top-0 z-10 bg-gray-950 pt-4 pb-2 -mx-4 px-4 shadow-lg">
-        <div className="flex space-x-1 overflow-x-auto pb-2 scrollbar-hide">
+        <div className="flex space-x-1 overflow-x-auto pb-2">
           {groups.map((group, index) => (
             <button
               key={group.title}

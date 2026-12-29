@@ -5,7 +5,7 @@ import { asReference, cutTrail, readTrail, startTrail, step } from '../src/utils
 const first = { id: 'a', title: 'First', artist: 'One', bpm: 120, key: '8A', camelotKey: '8A' }
 const match = {
   id: 'b', title: 'Second', artist: 'Two', bpm: 122, key: '6A', camelotKey: '6A',
-  originalKey: '6A', originalBpm: 122, adjustedBpm: 120, shiftedKey: '8A', shiftedCamelotKey: '8A',
+  originalBpm: 122, adjustedBpm: 120, shiftedKey: '8A', shiftedCamelotKey: '8A',
   compatibility: { type: 'transposed' as const, semitoneShift: 2, bpmAdjustment: -1.6, description: '+2', score: 56 },
 }
 

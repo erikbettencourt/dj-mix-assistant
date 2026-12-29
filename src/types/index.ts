@@ -23,7 +23,6 @@ export interface CompatibilityDetails {
 }
 
 export interface CompatibleTrack extends Track {
-  originalKey: string;
   originalBpm: number;
   adjustedBpm: number;
   shiftedKey: string;
@@ -32,16 +31,13 @@ export interface CompatibleTrack extends Track {
 }
 
 export interface CamelotKeyInfo {
-  key: string;
   camelotKey: string;
   number: number;
   letter: 'A' | 'B';
-  type: 'major' | 'minor';
 }
 
 export interface CompatibilityGroup {
   title: string;
-  icon: string;
   description: string;
   tracks: CompatibleTrack[];
 }

@@ -2,13 +2,13 @@
 
 A web tool that helps DJs build harmonically mixed sets. Load your library, pick a track, and see which other tracks fit its key and tempo using the Camelot wheel.
 
-[Try the live demo](https://polite-nougat-3e31a2.netlify.app)
+[Try the live demo](https://dj.erikbettencourt.com)
 
 ![A picked track with its matches grouped by how well they fit](docs/images/matches.png)
 
 ## What it does
 
-- **Loads your library** from an XML file, up to 10 MB, or from 50 built-in sample tracks. Apple Music exports are the main format. It also tries to read Rekordbox, Traktor, Serato and VirtualDJ files.
+- **Loads your library** from an XML file, up to 10 MB, or from 50 built-in sample tracks. It's built for Apple Music exports. It also tries to read Rekordbox, Traktor, Serato and VirtualDJ XML, but that's basic: tempo, and sometimes title and key, may not come through.
 - **Lists every track** with its BPM, key and number of compatible songs. You can filter by title or artist and sort by any column.
 - **Finds matches** within 4 BPM of the track you pick, and shows how far each one's tempo has to move.
 - **Keeps a trail** of the tracks you pick, so you can step back through the mix.
@@ -26,13 +26,15 @@ A file needs BPM and key for each track. In Apple Music exports the key is read 
 
 ## Get started
 
-1. Open the [live demo](https://polite-nougat-3e31a2.netlify.app), or run it yourself (below).
+1. Open the [live demo](https://dj.erikbettencourt.com), or run it yourself (below).
 2. Upload your library as an XML file, or choose **Try with Sample Data**.
 3. Pick a track to see its matches, then pick a match to build your mix from there.
 
 ## Your library stays with you
 
-Everything runs in the browser. There's no server, account or database, and your library file never leaves your computer. Reloading the page clears it.
+Everything runs in the browser. There's no account or database, and your library file never leaves your computer. Reloading the page clears it.
+
+The live demo counts page views and load times with Cloudflare Web Analytics, which sets no cookies. A copy you run yourself has no analytics.
 
 ## How it's built
 
@@ -49,7 +51,7 @@ Everything runs in the browser. There's no server, account or database, and your
 | `src/utils/sampleData.ts` | The 50 sample tracks |
 | `tests/` | Tests for the trail |
 
-**How it deploys.** It's moving to Cloudflare, and `wrangler.jsonc` has the settings: static files only, on a plain `workers.dev` address. Once it's connected, every merge to `main` deploys. Until then the live demo is an older copy, uploaded to Netlify by hand in May 2025.
+**How it deploys.** Cloudflare builds and deploys every merge to `main` to [dj.erikbettencourt.com](https://dj.erikbettencourt.com). It serves static files only, with no server code, and the settings are in `wrangler.jsonc`. Pull requests don't get a preview. To see a change, run it locally (below).
 
 **Conventions**
 
@@ -66,3 +68,7 @@ npm run dev
 npm test
 npm run build
 ```
+
+## License
+
+[MIT](LICENSE)

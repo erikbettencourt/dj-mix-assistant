@@ -8,7 +8,7 @@ A web tool that helps DJs build harmonically mixed sets. Load your library, pick
 
 ## What it does
 
-- **Loads your library** from an XML file, up to 10 MB, or from 50 built-in sample tracks. It's built for Apple Music exports. It also reads Rekordbox and Traktor XML, with titles and tempo, though a key may not come through. Serato and VirtualDJ are basic: tempo, and sometimes title and key, may be missing.
+- **Loads your library** from an XML file, up to 10 MB, or from 50 built-in sample tracks. It's built for Apple Music exports. It also reads Rekordbox XML and Traktor NML files, with titles and tempo, though a key may not come through. Serato and VirtualDJ are basic: tempo, and sometimes title and key, may be missing.
 - **Lists every track** with its BPM, key and number of compatible songs. You can filter by title or artist and sort by any column.
 - **Finds matches** within 4 BPM of the track you pick, and shows how far each one's tempo has to move.
 - **Keeps a trail** of the tracks you pick, so you can step back through the mix.

@@ -23,15 +23,17 @@ const FileUpload: React.FC<FileUploadProps> = ({
   const onDrop = useCallback((acceptedFiles: File[]) => {
     setError(null);
     
+    // The browser turned the file away for its type, or more than one was dropped
     if (acceptedFiles.length === 0) {
+      setError('Please upload one XML or NML file');
       return;
     }
     
     const file = acceptedFiles[0];
     
     // Check file type
-    if (!file.name.toLowerCase().endsWith('.xml')) {
-      setError('Please upload an XML file');
+    if (!/\.(xml|nml)$/i.test(file.name)) {
+      setError('Please upload one XML or NML file');
       return;
     }
     
@@ -47,7 +49,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: {
-      'application/xml': ['.xml'],
+      'application/xml': ['.xml', '.nml'],
       'text/xml': ['.xml'],
     },
     maxFiles: 1,

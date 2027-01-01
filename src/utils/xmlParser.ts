@@ -1,4 +1,4 @@
-import { Track } from '../types';
+import type { Track } from '../types';
 
 export const parseXmlFile = (file: File): Promise<Track[]> => {
   return new Promise((resolve, reject) => {
@@ -10,20 +10,7 @@ export const parseXmlFile = (file: File): Promise<Track[]> => {
           throw new Error('Failed to read file');
         }
         
-        const xmlString = event.target.result;
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlString, 'text/xml');
-        
-        // Try to parse as plist first
-        const plistTracks = parsePlistXml(xmlDoc);
-        if (plistTracks.length > 0) {
-          resolve(plistTracks);
-          return;
-        }
-        
-        // If not a plist, try other formats
-        const tracks = parseGenericXml(xmlDoc);
-        resolve(tracks);
+        resolve(parseXml(event.target.result));
       } catch (error) {
         reject(error);
       }
@@ -35,6 +22,14 @@ export const parseXmlFile = (file: File): Promise<Track[]> => {
     
     reader.readAsText(file);
   });
+};
+
+export const parseXml = (xmlString: string): Track[] => {
+  const xmlDoc = new DOMParser().parseFromString(xmlString, 'text/xml');
+
+  // Try to parse as plist first, then the other formats
+  const plistTracks = parsePlistXml(xmlDoc);
+  return plistTracks.length > 0 ? plistTracks : parseGenericXml(xmlDoc);
 };
 
 // Parse plist-style XML (iTunes/Music library format)
@@ -113,23 +108,26 @@ const parsePlistXml = (xmlDoc: Document): Track[] => {
   return tracks;
 };
 
+// Rekordbox and Traktor playlists point back at songs with the same tag the collection uses, and
+// those pointers have no title or tempo. So when a file has a collection, only read that.
+const inCollection = (xmlDoc: Document, tag: string): Element[] =>
+  Array.from(xmlDoc.querySelectorAll(xmlDoc.querySelector('COLLECTION') ? `COLLECTION ${tag}` : tag));
+
 // Generic parser that tries to handle different XML formats
 const parseGenericXml = (xmlDoc: Document): Track[] => {
   let trackElements: Element[] = [];
   
   // Try different XML formats
   // Rekordbox format
-  const rekordboxTracks = xmlDoc.querySelectorAll('TRACK');
+  const rekordboxTracks = inCollection(xmlDoc, 'TRACK');
   if (rekordboxTracks.length > 0) {
-    trackElements = Array.from(rekordboxTracks);
-    return parseRekordboxTracks(trackElements);
+    return parseRekordboxTracks(rekordboxTracks);
   }
   
   // Traktor format
-  const traktorTracks = xmlDoc.querySelectorAll('ENTRY');
+  const traktorTracks = inCollection(xmlDoc, 'ENTRY');
   if (traktorTracks.length > 0) {
-    trackElements = Array.from(traktorTracks);
-    return parseTraktorTracks(trackElements);
+    return parseTraktorTracks(traktorTracks);
   }
   
   // Serato format
@@ -175,7 +173,7 @@ const parseRekordboxTracks = (trackElements: Element[]): Track[] => {
   return trackElements.map((track, index) => {
     const title = track.getAttribute('Name') || track.getAttribute('title') || 'Unknown Title';
     const artist = track.getAttribute('Artist') || track.getAttribute('artist') || 'Unknown Artist';
-    const bpmStr = track.getAttribute('Tempo') || track.getAttribute('bpm');
+    const bpmStr = track.getAttribute('AverageBpm') || track.getAttribute('Tempo') || track.getAttribute('bpm');
     const keyStr = track.getAttribute('Tonality') || track.getAttribute('key') || track.getAttribute('Key');
     
     const bpm = bpmStr ? parseFloat(bpmStr) : 0;
@@ -195,14 +193,14 @@ const parseTraktorTracks = (trackElements: Element[]): Track[] => {
     const title = track.getAttribute('TITLE') || 'Unknown Title';
     const artist = track.getAttribute('ARTIST') || 'Unknown Artist';
     
-    let bpm = 0;
     let key = 'Unknown';
     
-    // Traktor stores some info in child elements
+    // Traktor stores some info in child elements, with the tempo in one of its own
+    const bpmStr = track.querySelector('TEMPO')?.getAttribute('BPM');
+    const bpm = bpmStr ? parseFloat(bpmStr) : 0;
+
     const infoElement = track.querySelector('INFO');
     if (infoElement) {
-      const bpmStr = infoElement.getAttribute('TEMPO');
-      bpm = bpmStr ? parseFloat(bpmStr) : 0;
       key = infoElement.getAttribute('KEY') || key;
     }
     

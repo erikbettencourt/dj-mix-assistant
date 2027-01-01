@@ -60,6 +60,12 @@ function App() {
     }
   };
 
+  const errorMessage = error && (
+    <div role="alert" className="p-4 mb-8 bg-error-900/50 border border-error-700 rounded-lg text-error-200">
+      {error}
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-gray-950 text-gray-200">
       <Header />
@@ -75,6 +81,7 @@ function App() {
                   onUseSampleData={() => loadLibrary(sampleTracks, 'sample-data.xml')}
                   isLoading={isLoading}
                 />
+                {errorMessage}
               </div>
             ) : (
               <>
@@ -88,11 +95,7 @@ function App() {
                   />
                 </div>
                 
-                {error && (
-                  <div className="p-4 mb-8 bg-error-900/50 border border-error-700 rounded-lg text-error-200">
-                    {error}
-                  </div>
-                )}
+                {errorMessage}
 
                 <SongAnalysis
                   tracks={tracks}
